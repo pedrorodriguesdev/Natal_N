@@ -20,9 +20,11 @@ npm run preview
 
 Publique o conteúdo de `dist/` em uma hospedagem estática na raiz do domínio.
 
-## Publicar na Cloudflare Workers
+## Publicar na Cloudflare
 
-Conecte `pedrorodriguesdev/Natal_N` aos Workers Builds da Cloudflare. Use `main` como branch de produção, `npm run build` como comando de compilação e `npx wrangler deploy` como comando de deploy. O arquivo `wrangler.jsonc` publica `dist/` como assets estáticos e direciona rotas sem arquivo correspondente para a aplicação.
+O projeto está publicado em [natal-n.pedrocruz020608.workers.dev](https://natal-n.pedrocruz020608.workers.dev/). Para atualizar o site pelo painel da Cloudflare, execute `npm run build` e envie o conteúdo da pasta `dist/` por **Workers & Pages → Create application → Upload your static files**. Uploads diretos não acompanham novos commits automaticamente.
+
+O arquivo `wrangler.jsonc` configura `dist/` como assets estáticos e direciona rotas sem arquivo correspondente para a aplicação. Ele pode ser usado com `npx wrangler deploy` em um fluxo de deploy automatizado.
 
 ## Explorar
 
