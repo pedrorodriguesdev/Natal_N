@@ -20,9 +20,9 @@ npm run preview
 
 Publique o conteúdo de `dist/` em uma hospedagem estática na raiz do domínio.
 
-## Publicar na Cloudflare Pages
+## Publicar na Cloudflare Workers
 
-Conecte o repositório `pedrorodriguesdev/Natal_N` à Cloudflare Pages. Use `main` como branch de produção, `npm run build` como comando de compilação e `dist` como pasta de saída.
+Conecte `pedrorodriguesdev/Natal_N` aos Workers Builds da Cloudflare. Use `main` como branch de produção, `npm run build` como comando de compilação e `npx wrangler deploy` como comando de deploy. O arquivo `wrangler.jsonc` publica `dist/` como assets estáticos e direciona rotas sem arquivo correspondente para a aplicação.
 
 ## Explorar
 
