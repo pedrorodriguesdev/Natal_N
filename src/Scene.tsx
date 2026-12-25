@@ -169,14 +169,14 @@ function Couple({person,reduced}:{person:'ana'|'pedro';reduced:boolean}) {
     <Oval p={[.335,1.58,0]} s={[.072,.10,.09]} c="#e9c5a7"/>
     {ana?<>
       <Oval p={[0,1.78,-.055]} s={[.38,.35,.31]} c={hair}/>
-      <Oval p={[0,1.12,-.17]} s={[.40,.68,.23]} c={hair}/>
-      <RoundedBox args={[.17,1.22,.15]} radius={.07} smoothness={5} position={[-.30,1.02,.13]} castShadow>
+      <Oval p={[0,1.40,-.17]} s={[.40,.36,.23]} c={hair}/>
+      <RoundedBox args={[.17,.72,.15]} radius={.07} smoothness={5} position={[-.30,1.38,.13]} castShadow>
         <meshStandardMaterial color={hair} roughness={.82}/>
       </RoundedBox>
-      <RoundedBox args={[.17,1.22,.15]} radius={.07} smoothness={5} position={[.30,1.02,.13]} castShadow>
+      <RoundedBox args={[.17,.72,.15]} radius={.07} smoothness={5} position={[.30,1.38,.13]} castShadow>
         <meshStandardMaterial color={hair} roughness={.82}/>
       </RoundedBox>
-      <Oval p={[-.365,1.00,.205]} s={[.025,.49,.018]} c="#995149"/><Oval p={[.365,1.00,.205]} s={[.025,.49,.018]} c="#995149"/>
+      <Oval p={[-.365,1.36,.205]} s={[.025,.26,.018]} c="#995149"/><Oval p={[.365,1.36,.205]} s={[.025,.26,.018]} c="#995149"/>
       <Oval p={[-.115,1.56,.265]} s={[.032,.037,.024]} c="#68423b"/><Oval p={[.115,1.56,.265]} s={[.032,.037,.024]} c="#68423b"/>
       <Oval p={[-.21,1.42,.238]} s={[.065,.034,.022]} c="#d99291"/><Oval p={[.21,1.42,.238]} s={[.065,.034,.022]} c="#d99291"/>
     </>:<>
