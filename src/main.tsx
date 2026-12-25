@@ -90,9 +90,8 @@ function HolidayFallback({onSelect}:{onSelect:(p:Place)=>void}) {
         <ellipse cy="13" rx="17" ry="6" fill="#4a4939" opacity=".25"/>
         <path d="M-12 10Q-15-2-10-6H10Q15-1 12 10Z" fill={s.id==='ana'?'#ac5260':'#263d49'}/>
         <circle cy="-17" r="12" fill="#efd0b1"/>
-        <path d={s.id==='ana'?'M-12-16Q-14-34 0-30Q15-31 12-15L13 8Q7 12 8-7L-8-7Q-8 9-13 7Z':'M-12-19Q-14-33-3-30Q8-37 14-22L9-20Q0-28-10-16Z'} fill={s.id==='ana'?'#773042':'#30251f'}/>
+        <path d={s.id==='ana'?'M-12-16Q-14-34 0-30Q15-31 12-15L14 23Q10 29 7 25L7-5L-7-5L-7 25Q-10 29-14 23Z':'M-12-19Q-14-33-3-30Q8-37 14-22L9-20Q0-28-10-16Z'} fill={s.id==='ana'?'#773b37':'#30251f'}/>
         <circle cx="-4" cy="-17" r="5" fill="none" stroke="#574136" strokeWidth="1.7"/><circle cx="5" cy="-17" r="5" fill="none" stroke="#574136" strokeWidth="1.7"/>
-        {s.id==='ana'&&[-1,1].map(v=><path key={v} d={`M${v*9}-15v18`} stroke="#773042" strokeWidth="4"/>)}
       </g>}
       {(s.id==='bouquet'||s.id==='ring'||s.id==='heart')&&<g>
         <rect x="-13" y="-12" width="26" height="24" rx="3" fill={s.id==='heart'?'#a42d42':s.id==='ring'?'#426d54':'#af5360'}/>
@@ -234,13 +233,13 @@ function App() {
     <div className="shade" aria-hidden="true"/>
     <header className="topbar">
       <div className="brand"><span className="brand-mark"><Sun size={23} strokeWidth={1.25}/></span>
-        <span className="brand-name">Wonderland<small>NATAL DE VERÃO · BRASIL</small></span></div>
+        <span className="brand-name">Nosso mundo<small>PARTICULAR · NATAL DE VERÃO</small></span></div>
       {entered && <button className="icon-button" onClick={() => openPanel('help')} aria-label="Ajuda"><HelpCircle size={20}/></button>}
     </header>
     {!entered && <>
       <section className="hero">
         <div className="eyebrow"><span className="gold-line"/> UMA EXPERIÊNCIA DE NATAL</div>
-        <h1>Christmas<br/><em>Wonderland</em></h1>
+        <h1>Nosso mundo<br/><em>Particular</em></h1>
         <div className="hero-rule"><span/><Star size={12} fill="currentColor"/><span/></div>
         <p className="greeting">{wonderland.greeting}</p>
         <p className="invitation">{wonderland.invitation}</p>
@@ -251,7 +250,7 @@ function App() {
       <div className="scene-caption"><span className="caption-line"/> PRAÇA CENTRAL <span className="caption-line"/></div>
     </>}
     {entered && <>
-      <div className="explore-heading"><div className="eyebrow"><span className="gold-line"/> CHRISTMAS WONDERLAND · BRASIL</div><h2>Praça de verão</h2><p>Toque nas pessoas e nos presentes para explorar.</p></div>
+      <div className="explore-heading"><div className="eyebrow"><span className="gold-line"/> NOSSO MUNDO PARTICULAR · BRASIL</div><h2>Praça de verão</h2><p>Toque nas pessoas e nos presentes para explorar.</p></div>
       <div className="bottom-dock">
         <div className="progress-block"><div className="progress-label"><Sparkles size={15}/> Descobertas <strong>{progress.length}/{discoveries.length}</strong></div>
           <div className="progress-track"><span style={{width:(progress.length/discoveries.length*100)+'%'}}/></div></div>

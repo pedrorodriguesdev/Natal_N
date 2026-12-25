@@ -1,5 +1,5 @@
 export const wonderland = {
-  title: 'Christmas Wonderland',
+  title: 'Nosso mundo Particular',
   greeting: 'Existe um lugar onde a magia do Natal nunca termina...',
   invitation: 'Preparei um pequeno mundo para você.',
   guide: 'Pip',

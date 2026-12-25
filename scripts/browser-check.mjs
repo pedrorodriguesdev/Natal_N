@@ -66,6 +66,7 @@ try {
     if(await evaluate('!!document.querySelector(".enter-button")')) break
     await delay(250)
   }
+  if(await evaluate('document.title')!=='Nosso mundo Particular') throw new Error('Site title mismatch')
   await delay(1800)
   await shot('desktop-intro')
   if(!await evaluate('!!document.querySelector("canvas,.fallback-scene")')) throw new Error('Village rendering missing: '+JSON.stringify({errors,serverLog,html:await evaluate('document.documentElement.outerHTML.slice(0,1800)'),ready:await evaluate('document.readyState'),url:await evaluate('location.href')}))
@@ -76,11 +77,15 @@ try {
   await click('Conversar mais')
   await click('Fechar').catch(async () => { await evaluate('document.querySelector(".close").click()'); await delay(200) })
   await click('Mapa');await click('Ana Júlia')
-  if(!await evaluate('(()=>{const i=document.querySelector(".profile-ana img");return !!i&&i.complete&&i.naturalWidth>0})()')) throw new Error('Ana portrait failed to load')
+  let anaPortraitLoaded=false
+  for(let i=0;i<40&&!anaPortraitLoaded;i++) { anaPortraitLoaded=await evaluate('(()=>{const i=document.querySelector(".profile-ana img");return !!i&&i.complete&&i.naturalWidth>0})()');if(!anaPortraitLoaded)await delay(125) }
+  if(!anaPortraitLoaded) throw new Error('Ana portrait failed to load')
   await shot('desktop-ana-profile')
   await evaluate('document.querySelector(".close").click()');await delay(200)
   await click('Mapa');await click('Pedro Rodrigues')
-  if(!await evaluate('(()=>{const i=document.querySelector(".profile-pedro img");return !!i&&i.complete&&i.naturalWidth>0})()')) throw new Error('Pedro portrait failed to load')
+  let pedroPortraitLoaded=false
+  for(let i=0;i<40&&!pedroPortraitLoaded;i++) { pedroPortraitLoaded=await evaluate('(()=>{const i=document.querySelector(".profile-pedro img");return !!i&&i.complete&&i.naturalWidth>0})()');if(!pedroPortraitLoaded)await delay(125) }
+  if(!pedroPortraitLoaded) throw new Error('Pedro portrait failed to load')
   await evaluate('document.querySelector(".close").click()');await delay(200)
   for(const place of ['Casa da Ana Júlia','Nossa futura casa','Casa do Pedro','Um buquê para você','Um combinado entre nós','O presente mais importante','Árvore de Natal']) {
     await click('Mapa'); await click(place)

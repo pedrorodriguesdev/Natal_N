@@ -168,9 +168,15 @@ function Couple({person,reduced}:{person:'ana'|'pedro';reduced:boolean}) {
     <Oval p={[-.335,1.58,0]} s={[.072,.10,.09]} c="#e9c5a7"/>
     <Oval p={[.335,1.58,0]} s={[.072,.10,.09]} c="#e9c5a7"/>
     {ana?<>
-      <Oval p={[0,1.78,-.035]} s={[.37,.35,.32]} c={hair}/>
-      <Oval p={[-.30,1.20,-.015]} s={[.145,.59,.22]} c={hair}/><Oval p={[.30,1.20,-.015]} s={[.145,.59,.22]} c={hair}/>
-      <Oval p={[-.36,1.14,.045]} s={[.046,.48,.16]} c="#9a5548"/><Oval p={[.36,1.14,.045]} s={[.046,.48,.16]} c="#9a5548"/>
+      <Oval p={[0,1.78,-.055]} s={[.38,.35,.31]} c={hair}/>
+      <Oval p={[0,1.12,-.17]} s={[.40,.68,.23]} c={hair}/>
+      <RoundedBox args={[.17,1.22,.15]} radius={.07} smoothness={5} position={[-.30,1.02,.13]} castShadow>
+        <meshStandardMaterial color={hair} roughness={.82}/>
+      </RoundedBox>
+      <RoundedBox args={[.17,1.22,.15]} radius={.07} smoothness={5} position={[.30,1.02,.13]} castShadow>
+        <meshStandardMaterial color={hair} roughness={.82}/>
+      </RoundedBox>
+      <Oval p={[-.365,1.00,.205]} s={[.025,.49,.018]} c="#995149"/><Oval p={[.365,1.00,.205]} s={[.025,.49,.018]} c="#995149"/>
       <Oval p={[-.115,1.56,.265]} s={[.032,.037,.024]} c="#68423b"/><Oval p={[.115,1.56,.265]} s={[.032,.037,.024]} c="#68423b"/>
       <Oval p={[-.21,1.42,.238]} s={[.065,.034,.022]} c="#d99291"/><Oval p={[.21,1.42,.238]} s={[.065,.034,.022]} c="#d99291"/>
     </>:<>
@@ -293,17 +299,17 @@ function Instances({ geometry, color, transforms, flat = false }: {
 }
 const Forest = memo(function Forest() {
   const trees=useMemo(() => [
-    ...Array.from({length:9},(_,i) => ({x:-7.1+i*1.78,z:-4.35-rand(i+30)*.45,s:0.48+rand(i+18)*.36})),
-    {x:-7.35,z:-.25,s:.68},{x:7.35,z:-.15,s:.72},{x:-7.05,z:3.1,s:.64},{x:7.1,z:3.45,s:.67}
+    ...Array.from({length:9},(_,i) => ({x:-5.5+i*1.375,z:-3.65-rand(i+30)*.3,s:0.48+rand(i+18)*.36})),
+    {x:-6.7,z:-.25,s:.68},{x:6.7,z:-.15,s:.72},{x:-6.2,z:2.5,s:.64},{x:6.2,z:2.6,s:.67}
   ],[])
   const geometries=useMemo(() => ({
     trunk:new THREE.CylinderGeometry(0.14,0.23,1,7),
     tiers:[0,1,2].map(i => new THREE.ConeGeometry(0.92-i*0.17,1.12-i*0.1,9)),
     caps:[0,1,2].map(i => new THREE.ConeGeometry(0.72-i*0.14,0.7-i*0.07,9))
   }),[])
-  const transform=(y:number) => trees.map(t => ({p:[t.x,0.02+y*t.s,t.z] as [number,number,number],s:[t.s,t.s,t.s] as [number,number,number]}))
+  const transform=(y:number) => trees.map(t => ({p:[t.x,0.085+(y-0.12)*t.s,t.z] as [number,number,number],s:[t.s,t.s,t.s] as [number,number,number]}))
   const palms=useMemo(()=>[
-    {x:-6.4,z:-1.1,s:.77},{x:6.75,z:-1.35,s:.78},{x:-6.7,z:3.1,s:.62},{x:6.8,z:3.5,s:.62}
+    {x:-6,z:-1.2,s:.72},{x:6,z:-1.2,s:.72},{x:-5.6,z:2.1,s:.58},{x:5.6,z:2.1,s:.58}
   ],[])
   return <>
     <Instances geometry={geometries.trunk} color="#674736" transforms={trees.map(t=>({p:[t.x,.44,t.z] as [number,number,number],s:[t.s,t.s,t.s] as [number,number,number]}))}/>
@@ -559,7 +565,7 @@ function World(props: SceneProps) {
       shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12} shadow-bias={-0.0005}/>
     <pointLight position={[0,5,-2]} intensity={11} color="#ffb870" distance={14}/>
     <group onPointerDown={e => window.dispatchEvent(new CustomEvent('wonderland-sparkle',{detail:e.point.clone()}))}>
-      <group scale={[8.7,1,6.1]}>
+      <group scale={[9.25,1,6.85]}>
         <mesh position={[0,-0.43,0]} receiveShadow><cylinderGeometry args={[1,1,0.53,64]}/><meshStandardMaterial color="#49362e"/></mesh>
         <mesh position={[0,-0.19,0]}><cylinderGeometry args={[1.004,1.004,0.06,64]}/><meshStandardMaterial color={gold} metalness={0.55}/></mesh>
         <mesh position={[0,-0.04,0]} receiveShadow><cylinderGeometry args={[0.995,1,0.25,64]}/><meshStandardMaterial color="#4a6f4e"/></mesh>
@@ -576,7 +582,7 @@ function World(props: SceneProps) {
       <Capybara reduced={reduced}/>
       {Array.from({length:12},(_,i) => {
         const a=i/12*Math.PI*2
-        return <mesh key={i} position={[Math.cos(a)*8.1,0.08,Math.sin(a)*5.5]} scale={[0.45+rand(i)*0.4,0.08+rand(i+9)*0.07,0.4]}>
+        return <mesh key={i} position={[Math.cos(a)*8.75,0.08,Math.sin(a)*6.35]} scale={[0.45+rand(i)*0.4,0.08+rand(i+9)*0.07,0.4]}>
           <sphereGeometry args={[1,12,8]}/><meshStandardMaterial color={i%3===0?"#64845c":"#a28a65"}/></mesh>
       })}
       <Hit id="station" onSelect={onSelect} onHover={onHover}>
